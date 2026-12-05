@@ -1,47 +1,49 @@
-# ОрфоДракон (OrfoDragon)
+**English** | [Русский](README.ru.md)
 
-Десктопный тренажёр для подготовки к ЕГЭ/ОГЭ по русскому языку: отработка ударений и пунктуации в игровом формате (карточки, интервальное повторение, XP, стрики, лиги).
+# OrfoDragon (ОрфоДракон)
 
-Приложение работает как связка **Python-бэкенд** (без внешних зависимостей, только стандартная библиотека) + **Electron-обёртка** для десктопа (Windows/macOS/Linux).
+A desktop trainer for Russian Unified State Exam / Basic State Exam (ЕГЭ / ОГЭ) language prep: stress (ударения) and punctuation practice in a game-like format (flashcards, spaced repetition, XP, streaks, leagues).
 
-## Структура проекта
+The app is a **Python backend** (standard library only, no third-party packages) plus an **Electron wrapper** for desktop (Windows / macOS / Linux).
+
+## Project layout
 
 ```
 orfodragon/
-├── main.py                   # точка входа Python-бэкенда
-├── backend/                  # серверное ядро (0 внешних зависимостей)
-│   ├── config.py              # константы: пути, порт, версия
-│   ├── db/                    # SQLite-соединение и key-value хранилище
-│   ├── domain/                 # бизнес-логика: карточки, SRS, геймификация, ЕГЭ-режим и т.д.
-│   └── api/server.py           # HTTP-сервер и маршрутизация
-├── electron/                  # десктопная обёртка
-│   ├── main.js                 # главный процесс Electron
-│   ├── preload.js               # preload-скрипт
-│   └── package.json              # зависимости и конфиг electron-builder
-├── data/                       # словарь ударений и список слов ФИПИ
-├── static/index.html            # весь фронтенд (SPA)
-├── icons/                       # иконки приложения
-└── ARCHITECTURE.md               # подробное описание архитектуры
+├── main.py                   # Python backend entry point
+├── backend/                  # server core (0 external dependencies)
+│   ├── config.py              # constants: paths, port, version
+│   ├── db/                    # SQLite connection and key-value store
+│   ├── domain/                # business logic: cards, SRS, gamification, EGE mode, etc.
+│   └── api/server.py          # HTTP server and routing
+├── electron/                  # desktop wrapper
+│   ├── main.js                 # Electron main process
+│   ├── preload.js              # preload script
+│   └── package.json            # dependencies and electron-builder config
+├── data/                       # stress dictionary and FIPI (ФИПИ) word list
+├── static/index.html           # entire frontend (SPA)
+├── icons/                      # app icons
+└── ARCHITECTURE.md             # detailed architecture notes
 ```
 
-Полное описание того, как устроены модули и как они взаимодействуют — в [`ARCHITECTURE.md`](./ARCHITECTURE.md).
+A full description of how the modules are structured and how they interact is in [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 
-## Требования
+## Requirements
 
-- **Python 3.11+** (бэкенд использует только стандартную библиотеку, установка зависимостей не нужна)
-- **Node.js 18+** и npm (для Electron-обёртки)
+- **Python 3.11+** (the backend uses only the standard library; no dependency install is needed)
+- **Node.js 18+** and npm (for the Electron wrapper)
 
-## Запуск в режиме разработки
+## Running in development
 
-### Только бэкенд (в браузере)
+### Backend only (in the browser)
 
 ```bash
 python main.py
 ```
 
-Сервер сам найдёт свободный порт (начиная с `17832`) и откроет приложение в браузере по адресу `http://127.0.0.1:<port>`.
+The server finds a free port (starting at `17832`) and opens the app in the browser at `http://127.0.0.1:<port>`.
 
-### Полное приложение (Electron)
+### Full app (Electron)
 
 ```bash
 cd electron
@@ -49,11 +51,11 @@ npm install
 npm start
 ```
 
-Electron сам поднимет Python-бэкенд в фоне и откроет окно приложения.
+Electron starts the Python backend in the background and opens the app window.
 
-## Сборка десктопных дистрибутивов
+## Building desktop distributables
 
-Из папки `electron/`:
+From the `electron/` folder:
 
 ```bash
 npm run dist:mac      # macOS (.dmg, .zip)
@@ -61,16 +63,16 @@ npm run dist:win      # Windows (nsis + portable)
 npm run dist:linux    # Linux (rpm, AppImage)
 ```
 
-Готовые сборки появятся в `electron/dist/` (папка не хранится в репозитории — генерируется локально).
+Built artifacts appear in `electron/dist/` (this folder is not stored in the repository; it is generated locally).
 
-## Данные пользователя
+## User data
 
-Прогресс хранится в SQLite-базе в стандартной пользовательской директории ОС:
+Progress is stored in an SQLite database in the standard OS user-data directory:
 
 - Windows: `%APPDATA%/OrfoDragon`
 - macOS: `~/Library/Application Support/OrfoDragon`
-- Linux: `$XDG_DATA_HOME/OrfoDragon` (по умолчанию `~/.local/share/OrfoDragon`)
+- Linux: `$XDG_DATA_HOME/OrfoDragon` (defaults to `~/.local/share/OrfoDragon`)
 
-## Лицензия
+## License
 
-Проект приватный (`UNLICENSED`).
+The project is private (`UNLICENSED`).
